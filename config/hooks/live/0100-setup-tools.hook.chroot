@@ -1,0 +1,23 @@
+#!/bin/sh
+set -e
+
+# 1. Update and install Starship
+curl -sS https://starship.rs/install.sh | sh -s -- -y
+
+# 2. Install HyFetch safely (using --break-system-packages for the chroot environment)
+rm -f /usr/lib/python3*/EXTERNALLY-MANAGED
+pip3 install hyfetch
+
+# 3. Update Font Cache
+fc-cache -fv
+
+# 4. Set Kitty as default terminal
+update-alternatives --install /usr/bin/x-terminal-emulator x-terminal-emulator /usr/bin/kitty 100
+update-alternatives --set x-terminal-emulator /usr/bin/kitty
+
+# 6. Enable Plymouth theme
+# Ensure you use the name of the folder in /usr/share/plymouth/themes/
+plymouth-set-default-theme -R custom-video
+
+# 7. Final Initramfs update
+update-initramfs -u

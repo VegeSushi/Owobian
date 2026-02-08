@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Custom Video
+Description=Boot Animation
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/custom-video
+ScriptFile=/usr/share/plymouth/themes/custom-video/custom-video.script

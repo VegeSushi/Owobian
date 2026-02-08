@@ -1,0 +1,11 @@
+.build/
+/auto/
+/binary/
+/cache/
+/chroot/
+/local/
+*.modified_timestamps
+/chroot.*
+*.live
+live-image-amd64.*
+/tree.txt

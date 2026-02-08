@@ -1,0 +1,14 @@
+for (i = 1; i <= 148; i++)
+  frames[i] = Image("frame-" + i + ".png");
+
+progress = 1;
+fun refresh_callback () {
+  sprite.SetImage(frames[Math.Int(progress)]);
+  progress++;
+  if (progress > 100) progress = 1;
+}
+
+sprite = Sprite();
+sprite.SetX(Window.GetWidth() / 2 - frames[1].GetWidth() / 2);
+sprite.SetY(Window.GetHeight() / 2 - frames[1].GetHeight() / 2);
+Plymouth.SetRefreshFunction (refresh_callback);
